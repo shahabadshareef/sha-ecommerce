@@ -13,10 +13,24 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+
+            // Personal information
+            $table->string('name', 150);
+            $table->string('email', 255)->nullable()->unique();
+            $table->string('phone', 16)->unique();
+
+            // Authentication
+            $table->string('password')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->timestamp('phone_verified_at')->nullable();
+
+            // User classification
+            $table->boolean('is_customer')->default(false);
+            $table->boolean('is_staff')->default(false);
+
+            // Account status
+            $table->string('status', 20)->default('pending');
+
             $table->rememberToken();
             $table->timestamps();
         });
@@ -42,8 +56,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };
