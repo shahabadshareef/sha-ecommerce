@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class DeliveryPartner extends Model
+{
+    protected function casts(): array
+    {
+        return [
+            'reviewed_at' => 'datetime',
+            'activated_at' => 'datetime',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function reviewedBy(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'reviewed_by_user_id'
+        );
+    }
+}
